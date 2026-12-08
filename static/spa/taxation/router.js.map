@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["router.ts"],
+  "sourcesContent": ["// @ts-nocheck\nimport { MelodiRouter } from '/static/base/melodiJS/index.js';\n\nconst EmptyView = { template: '<div></div>' };\n\nexport const router = new MelodiRouter({\n  mode: 'hash',\n  routes: [\n    { path: '/', name: 'taxation-root', component: EmptyView },\n    { path: '/taxes', name: 'taxation-taxes', component: EmptyView },\n    { path: '/zones', name: 'taxation-zones', component: EmptyView },\n    { path: '/rules', name: 'taxation-rules', component: EmptyView },\n    { path: '/simulator', name: 'taxation-simulator', component: EmptyView },\n    { path: '*', name: 'taxation-fallback', component: EmptyView },\n  ],\n});\n"],
+  "mappings": "AACA,OAAS,gBAAAA,MAAoB,iCAE7B,MAAMC,EAAY,CAAE,SAAU,aAAc,EAE/BC,EAAS,IAAIF,EAAa,CACrC,KAAM,OACN,OAAQ,CACN,CAAE,KAAM,IAAK,KAAM,gBAAiB,UAAWC,CAAU,EACzD,CAAE,KAAM,SAAU,KAAM,iBAAkB,UAAWA,CAAU,EAC/D,CAAE,KAAM,SAAU,KAAM,iBAAkB,UAAWA,CAAU,EAC/D,CAAE,KAAM,SAAU,KAAM,iBAAkB,UAAWA,CAAU,EAC/D,CAAE,KAAM,aAAc,KAAM,qBAAsB,UAAWA,CAAU,EACvE,CAAE,KAAM,IAAK,KAAM,oBAAqB,UAAWA,CAAU,CAC/D,CACF,CAAC",
+  "names": ["MelodiRouter", "EmptyView", "router"]
+}

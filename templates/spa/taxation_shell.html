@@ -1,0 +1,98 @@
+<link rel="stylesheet" href="{{ _url('static', {'module': 'melodi_taxation', 'path': ['spa', 'taxation', 'taxation.css']}) }}">
+
+<div class="container-fluid py-3 px-3 px-md-4 melodi-taxation-spa">
+  <script type="application/json" id="melodi-taxation-i18n">{{ {
+    'title': t('taxation.title', 'Fiscalité & Taxes'),
+    'subtitle': t('taxation.subtitle', 'Module autonome de gestion des taxes, TVA, zones fiscales, règles et simulateur de calcul.'),
+    'refresh': t('taxation.refresh', 'Actualiser'),
+    'seedDefaults': t('taxation.seed_defaults', 'Initialiser les taxes'),
+    'seedConfirm': t('taxation.seed_confirm', 'Charger les taxes et zones fiscales de référence ?'),
+    'seedSuccess': t('taxation.seed_success', 'Données fiscales initialisées avec succès.'),
+    'newTax': t('taxation.new_tax', 'Nouvelle taxe'),
+    'newZone': t('taxation.new_zone', 'Nouvelle zone'),
+    'newRule': t('taxation.new_rule', 'Nouvelle règle'),
+    'tabTaxes': t('taxation.tab_taxes', 'Taxes & TVA'),
+    'tabZones': t('taxation.tab_zones', 'Zones fiscales'),
+    'tabRules': t('taxation.tab_rules', 'Règles fiscales'),
+    'tabSimulator': t('taxation.tab_simulator', 'Simulateur'),
+    'kpiTaxes': t('taxation.kpi_taxes', 'Taxes'),
+    'kpiActive': t('taxation.kpi_active', 'Actives'),
+    'kpiZones': t('taxation.kpi_zones', 'Zones'),
+    'kpiRules': t('taxation.kpi_rules', 'Règles'),
+    'searchPlaceholder': t('taxation.search_placeholder', 'Rechercher par code ou nom...'),
+    'colCode': t('taxation.col_code', 'Code'),
+    'colName': t('taxation.col_name', 'Nom'),
+    'colRate': t('taxation.col_rate', 'Taux / Montant'),
+    'colScope': t('taxation.col_scope', 'Portée'),
+    'colCountry': t('taxation.col_country', 'Pays'),
+    'colSource': t('taxation.col_source', 'Origine'),
+    'colStatus': t('taxation.col_status', 'Statut'),
+    'colActions': t('taxation.col_actions', 'Actions'),
+    'colCountries': t('taxation.col_countries', 'Pays ISO'),
+    'colTax': t('taxation.col_tax', 'Taxe'),
+    'colZone': t('taxation.col_zone', 'Zone'),
+    'colPriority': t('taxation.col_priority', 'Priorité'),
+    'statusActive': t('taxation.status_active', 'Actif'),
+    'statusInactive': t('taxation.status_inactive', 'Inactif'),
+    'scopeBoth': t('taxation.scope_both', 'Ventes & Achats'),
+    'scopeSales': t('taxation.scope_sales', 'Ventes'),
+    'scopePurchases': t('taxation.scope_purchases', 'Achats'),
+    'typePercentage': t('taxation.type_percentage', 'Pourcentage (%)'),
+    'typeFixed': t('taxation.type_fixed', 'Montant fixe'),
+    'fieldCode': t('taxation.field_code', 'Code'),
+    'fieldName': t('taxation.field_name', 'Nom'),
+    'fieldRate': t('taxation.field_rate', 'Taux / Montant'),
+    'fieldType': t('taxation.field_type', 'Type'),
+    'fieldScope': t('taxation.field_scope', 'Portée'),
+    'fieldCountry': t('taxation.field_country', 'Code pays ISO (optionnel)'),
+    'fieldDescription': t('taxation.field_description', 'Description'),
+    'fieldCountries': t('taxation.field_countries', 'Codes pays ISO (séparés par des virgules)'),
+    'fieldTax': t('taxation.field_tax', 'Taxe associée'),
+    'fieldZone': t('taxation.field_zone', 'Zone fiscale (optionnel)'),
+    'fieldCategory': t('taxation.field_category', 'Catégorie produit (optionnel)'),
+    'fieldOverrideRate': t('taxation.field_override_rate', 'Taux de surcharge (optionnel)'),
+    'fieldPriority': t('taxation.field_priority', 'Priorité'),
+    'fieldExempt': t('taxation.field_exempt', 'Exonération totale (0 %)'),
+    'fieldDefault': t('taxation.field_default', 'Taxe par défaut'),
+    'fieldActive': t('taxation.field_active', 'Actif'),
+    'simAmount': t('taxation.sim_amount', 'Montant de base'),
+    'simTax': t('taxation.sim_tax', 'Taxe à appliquer'),
+    'simInclusive': t('taxation.sim_inclusive', 'Le montant saisi est déjà TTC'),
+    'simCalculate': t('taxation.sim_calculate', 'Calculer'),
+    'simHt': t('taxation.sim_ht', 'Sous-total HT'),
+    'simTaxTotal': t('taxation.sim_tax_total', 'Total Taxes'),
+    'simTtc': t('taxation.sim_ttc', 'Total TTC'),
+    'edit': t('taxation.edit', 'Modifier'),
+    'delete': t('taxation.delete', 'Supprimer'),
+    'save': t('taxation.save', 'Enregistrer'),
+    'cancel': t('taxation.cancel', 'Annuler'),
+    'deleteConfirm': t('taxation.delete_confirm', 'Confirmer la suppression définitive ?'),
+    'savedSuccess': t('taxation.saved_success', 'Enregistré avec succès.'),
+    'deletedSuccess': t('taxation.deleted_success', 'Supprimé avec succès.'),
+    'emptyTitle': t('taxation.empty_title', 'Aucune donnée fiscale'),
+    'emptyDesc': t('taxation.empty_desc', 'Créez une taxe ou utilisez l\'initialisation rapide.')
+  } | tojson }}</script>
+
+  <div id="melodi-taxation-app">
+    {# Squelette de chargement serveur (zéro FOUC avant hydratation MelodiJS) #}
+    <div class="ds-card p-3 p-md-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+        <div>
+          <div class="ds-skeleton-line mb-2" style="width: 220px; height: 28px;"></div>
+          <div class="ds-skeleton-line" style="width: 300px; height: 16px;"></div>
+        </div>
+        <div class="ds-skeleton-line" style="width: 180px; height: 40px;"></div>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3"><div class="ds-skeleton-line" style="height: 76px;"></div></div>
+        <div class="col-6 col-md-3"><div class="ds-skeleton-line" style="height: 76px;"></div></div>
+        <div class="col-6 col-md-3"><div class="ds-skeleton-line" style="height: 76px;"></div></div>
+        <div class="col-6 col-md-3"><div class="ds-skeleton-line" style="height: 76px;"></div></div>
+      </div>
+      <div class="ds-skeleton-line mb-2" style="width: 100%; height: 48px;"></div>
+      <div class="ds-skeleton-line" style="width: 100%; height: 48px;"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="{{ _url('static', {'module': 'melodi_taxation', 'path': ['spa', 'taxation', 'app.js']}) }}"></script>

@@ -1,0 +1,2 @@
+import{MelodiRouter as o}from"/static/base/melodiJS/index.js";const t={template:"<div></div>"},n=new o({mode:"hash",routes:[{path:"/",name:"taxation-root",component:t},{path:"/taxes",name:"taxation-taxes",component:t},{path:"/zones",name:"taxation-zones",component:t},{path:"/rules",name:"taxation-rules",component:t},{path:"/simulator",name:"taxation-simulator",component:t},{path:"*",name:"taxation-fallback",component:t}]});export{n as router};
+//# sourceMappingURL=router.js.map
