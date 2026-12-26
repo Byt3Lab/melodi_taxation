@@ -206,6 +206,15 @@ function mountTaxationSpa() {
                 </tbody>
               </table>
             </div>
+            <div class="px-3 pb-2">
+              <ds-pagination
+                :page="$store.state.taxesPage"
+                :per-page="$store.state.taxesPerPage"
+                :total="$store.state.taxesTotal"
+                @page-change="onTaxesPageChange"
+                @per-page-change="onTaxesPerPageChange"
+              ></ds-pagination>
+            </div>
           </div>
         </div>
 
@@ -236,6 +245,15 @@ function mountTaxationSpa() {
               </tbody>
             </table>
           </div>
+          <div class="px-3 pb-2">
+            <ds-pagination
+              :page="$store.state.zonesPage"
+              :per-page="$store.state.zonesPerPage"
+              :total="$store.state.zonesTotal"
+              @page-change="onZonesPageChange"
+              @per-page-change="onZonesPerPageChange"
+            ></ds-pagination>
+          </div>
         </div>
 
         <!-- RÈGLES -->
@@ -263,6 +281,15 @@ function mountTaxationSpa() {
                 </tr>
               </tbody>
             </table>
+          </div>
+          <div class="px-3 pb-2">
+            <ds-pagination
+              :page="$store.state.rulesPage"
+              :per-page="$store.state.rulesPerPage"
+              :total="$store.state.rulesTotal"
+              @page-change="onRulesPageChange"
+              @per-page-change="onRulesPerPageChange"
+            ></ds-pagination>
           </div>
         </div>
 
@@ -419,6 +446,30 @@ function mountTaxationSpa() {
         this.$store.commit('SET_SEARCH', val);
         if (searchTimer) clearTimeout(searchTimer);
         searchTimer = setTimeout(() => this.$store.dispatch('fetchAll'), 250);
+      },
+      onTaxesPageChange(e: CustomEvent) {
+        this.$store.commit('SET_TAXES_PAGE', Number(e?.detail?.page) || 1);
+        this.$store.dispatch('fetchAll');
+      },
+      onTaxesPerPageChange(e: CustomEvent) {
+        this.$store.commit('SET_TAXES_PER_PAGE', Number(e?.detail?.perPage) || 20);
+        this.$store.dispatch('fetchAll');
+      },
+      onZonesPageChange(e: CustomEvent) {
+        this.$store.commit('SET_ZONES_PAGE', Number(e?.detail?.page) || 1);
+        this.$store.dispatch('fetchAll');
+      },
+      onZonesPerPageChange(e: CustomEvent) {
+        this.$store.commit('SET_ZONES_PER_PAGE', Number(e?.detail?.perPage) || 20);
+        this.$store.dispatch('fetchAll');
+      },
+      onRulesPageChange(e: CustomEvent) {
+        this.$store.commit('SET_RULES_PAGE', Number(e?.detail?.page) || 1);
+        this.$store.dispatch('fetchAll');
+      },
+      onRulesPerPageChange(e: CustomEvent) {
+        this.$store.commit('SET_RULES_PER_PAGE', Number(e?.detail?.perPage) || 20);
+        this.$store.dispatch('fetchAll');
       },
       openNewModal() {
         this.editingId = null;

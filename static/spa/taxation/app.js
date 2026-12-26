@@ -1,4 +1,4 @@
-import{createApp as n}from"/static/base/melodiJS/index.js";import{store as d}from"./store.js";import{router as o}from"./router.js";function r(){const t=document.getElementById("melodi-taxation-i18n");if(!t)return{};try{return JSON.parse(t.textContent||"{}")}catch{return{}}}function b(t,s){const l=window._url;if(typeof l=="function")return l("icons",s?{name:t,fill:s}:{name:t});const a=new URLSearchParams({name:t});return s&&a.set("fill",s),`/static_base_icons?${a.toString()}`}function c(){if(!document.getElementById("melodi-taxation-app"))return;const s=r();let l=null;const a=n({store:d,router:o,data(){return{labels:s,modalType:null,editingId:null,taxForm:{code:"",name:"",description:"",rate:"19.25",tax_type:"percentage",scope:"both",country_code:"",is_default:!1,is_active:!0},zoneForm:{code:"",name:"",description:"",country_codes_text:"",is_active:!0},ruleForm:{name:"",tax_id:"",tax_zone_id:"",scope:"both",product_category:"",override_rate:"",priority:10,is_exempt:!1,is_active:!0},simForm:{amount:"10000",tax_id:"",price_includes_tax:!1}}},computed:{newBtnLabel(){const e=this.$store.state.activeTab;return e==="zones"?this.labels.newZone||"Nouvelle zone":e==="rules"?this.labels.newRule||"Nouvelle r\xE8gle":this.labels.newTax||"Nouvelle taxe"}},template:`
+import{createApp as c}from"/static/base/melodiJS/index.js";import{store as o}from"./store.js";import{router as d}from"./router.js";function r(){const t=document.getElementById("melodi-taxation-i18n");if(!t)return{};try{return JSON.parse(t.textContent||"{}")}catch{return{}}}function b(t,s){const a=window._url;if(typeof a=="function")return a("icons",s?{name:t,fill:s}:{name:t});const l=new URLSearchParams({name:t});return s&&l.set("fill",s),`/static_base_icons?${l.toString()}`}function n(){if(!document.getElementById("melodi-taxation-app"))return;const s=r();let a=null;const l=c({store:o,router:d,data(){return{labels:s,modalType:null,editingId:null,taxForm:{code:"",name:"",description:"",rate:"19.25",tax_type:"percentage",scope:"both",country_code:"",is_default:!1,is_active:!0},zoneForm:{code:"",name:"",description:"",country_codes_text:"",is_active:!0},ruleForm:{name:"",tax_id:"",tax_zone_id:"",scope:"both",product_category:"",override_rate:"",priority:10,is_exempt:!1,is_active:!0},simForm:{amount:"10000",tax_id:"",price_includes_tax:!1}}},computed:{newBtnLabel(){const e=this.$store.state.activeTab;return e==="zones"?this.labels.newZone||"Nouvelle zone":e==="rules"?this.labels.newRule||"Nouvelle r\xE8gle":this.labels.newTax||"Nouvelle taxe"}},template:`
       <div>
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-3 mb-3">
           <div>
@@ -124,6 +124,15 @@ import{createApp as n}from"/static/base/melodiJS/index.js";import{store as d}fro
                 </tbody>
               </table>
             </div>
+            <div class="px-3 pb-2">
+              <ds-pagination
+                :page="$store.state.taxesPage"
+                :per-page="$store.state.taxesPerPage"
+                :total="$store.state.taxesTotal"
+                @page-change="onTaxesPageChange"
+                @per-page-change="onTaxesPerPageChange"
+              ></ds-pagination>
+            </div>
           </div>
         </div>
 
@@ -154,6 +163,15 @@ import{createApp as n}from"/static/base/melodiJS/index.js";import{store as d}fro
               </tbody>
             </table>
           </div>
+          <div class="px-3 pb-2">
+            <ds-pagination
+              :page="$store.state.zonesPage"
+              :per-page="$store.state.zonesPerPage"
+              :total="$store.state.zonesTotal"
+              @page-change="onZonesPageChange"
+              @per-page-change="onZonesPerPageChange"
+            ></ds-pagination>
+          </div>
         </div>
 
         <!-- R\xC8GLES -->
@@ -181,6 +199,15 @@ import{createApp as n}from"/static/base/melodiJS/index.js";import{store as d}fro
                 </tr>
               </tbody>
             </table>
+          </div>
+          <div class="px-3 pb-2">
+            <ds-pagination
+              :page="$store.state.rulesPage"
+              :per-page="$store.state.rulesPerPage"
+              :total="$store.state.rulesTotal"
+              @page-change="onRulesPageChange"
+              @per-page-change="onRulesPerPageChange"
+            ></ds-pagination>
           </div>
         </div>
 
@@ -324,5 +351,5 @@ import{createApp as n}from"/static/base/melodiJS/index.js";import{store as d}fro
           </div>
         </div>
       </div>
-    `,methods:{icon(e,i){return b(e,i)},setTab(e){this.$store.commit("SET_TAB",e),this.$router.push("/"+e)},onSearch(e){this.$store.commit("SET_SEARCH",e),l&&clearTimeout(l),l=setTimeout(()=>this.$store.dispatch("fetchAll"),250)},openNewModal(){this.editingId=null;const e=this.$store.state.activeTab;e==="zones"?(this.zoneForm={code:"",name:"",description:"",country_codes_text:"",is_active:!0},this.modalType="zones"):e==="rules"?(this.ruleForm={name:"",tax_id:"",tax_zone_id:"",scope:"both",product_category:"",override_rate:"",priority:10,is_exempt:!1,is_active:!0},this.modalType="rules"):(this.taxForm={code:"",name:"",description:"",rate:"19.25",tax_type:"percentage",scope:"both",country_code:"",is_default:!1,is_active:!0},this.modalType="taxes")},openEditTax(e){this.editingId=e.id,this.taxForm={code:e.code,name:e.name,description:e.description||"",rate:String(e.rate),tax_type:e.tax_type||"percentage",scope:e.scope||"both",country_code:e.country_code||"",is_default:!!e.is_default,is_active:e.is_active!==!1},this.modalType="taxes"},openEditZone(e){this.editingId=e.id,this.zoneForm={code:e.code,name:e.name,description:e.description||"",country_codes_text:(e.country_codes||[]).join(", "),is_active:e.is_active!==!1},this.modalType="zones"},async submitTax(){await this.$store.dispatch("saveEntity",{type:"taxes",id:this.editingId,payload:this.taxForm,successMessage:this.labels.savedSuccess})&&(this.modalType=null)},async submitZone(){await this.$store.dispatch("saveEntity",{type:"zones",id:this.editingId,payload:{code:this.zoneForm.code,name:this.zoneForm.name,description:this.zoneForm.description,country_codes:this.zoneForm.country_codes_text,is_active:this.zoneForm.is_active},successMessage:this.labels.savedSuccess})&&(this.modalType=null)},async submitRule(){await this.$store.dispatch("saveEntity",{type:"rules",id:this.editingId,payload:this.ruleForm,successMessage:this.labels.savedSuccess})&&(this.modalType=null)},async onDelete(e,i){window.confirm(this.labels.deleteConfirm||"Confirmer ?")&&await this.$store.dispatch("deleteEntity",{type:e,id:i,successMessage:this.labels.deletedSuccess})},async onSimulate(){this.simForm.tax_id&&await this.$store.dispatch("calculate",{amount:this.simForm.amount,tax_ids:[Number(this.simForm.tax_id)],price_includes_tax:this.simForm.price_includes_tax})},async onSeed(){window.confirm(this.labels.seedConfirm||"Initialiser ?")&&await this.$store.dispatch("seedDefaults",this.labels.seedSuccess)}},mounted(){const e=(window.location.hash||"").replace(/^#\/?/,"").split("?")[0];["taxes","zones","rules","simulator"].includes(e)&&this.$store.commit("SET_TAB",e),this.$store.dispatch("fetchAll")}});a.use(d),a.use(o),a.mount("#melodi-taxation-app")}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",c):c();
+    `,methods:{icon(e,i){return b(e,i)},setTab(e){this.$store.commit("SET_TAB",e),this.$router.push("/"+e)},onSearch(e){this.$store.commit("SET_SEARCH",e),a&&clearTimeout(a),a=setTimeout(()=>this.$store.dispatch("fetchAll"),250)},onTaxesPageChange(e){this.$store.commit("SET_TAXES_PAGE",Number(e?.detail?.page)||1),this.$store.dispatch("fetchAll")},onTaxesPerPageChange(e){this.$store.commit("SET_TAXES_PER_PAGE",Number(e?.detail?.perPage)||20),this.$store.dispatch("fetchAll")},onZonesPageChange(e){this.$store.commit("SET_ZONES_PAGE",Number(e?.detail?.page)||1),this.$store.dispatch("fetchAll")},onZonesPerPageChange(e){this.$store.commit("SET_ZONES_PER_PAGE",Number(e?.detail?.perPage)||20),this.$store.dispatch("fetchAll")},onRulesPageChange(e){this.$store.commit("SET_RULES_PAGE",Number(e?.detail?.page)||1),this.$store.dispatch("fetchAll")},onRulesPerPageChange(e){this.$store.commit("SET_RULES_PER_PAGE",Number(e?.detail?.perPage)||20),this.$store.dispatch("fetchAll")},openNewModal(){this.editingId=null;const e=this.$store.state.activeTab;e==="zones"?(this.zoneForm={code:"",name:"",description:"",country_codes_text:"",is_active:!0},this.modalType="zones"):e==="rules"?(this.ruleForm={name:"",tax_id:"",tax_zone_id:"",scope:"both",product_category:"",override_rate:"",priority:10,is_exempt:!1,is_active:!0},this.modalType="rules"):(this.taxForm={code:"",name:"",description:"",rate:"19.25",tax_type:"percentage",scope:"both",country_code:"",is_default:!1,is_active:!0},this.modalType="taxes")},openEditTax(e){this.editingId=e.id,this.taxForm={code:e.code,name:e.name,description:e.description||"",rate:String(e.rate),tax_type:e.tax_type||"percentage",scope:e.scope||"both",country_code:e.country_code||"",is_default:!!e.is_default,is_active:e.is_active!==!1},this.modalType="taxes"},openEditZone(e){this.editingId=e.id,this.zoneForm={code:e.code,name:e.name,description:e.description||"",country_codes_text:(e.country_codes||[]).join(", "),is_active:e.is_active!==!1},this.modalType="zones"},async submitTax(){await this.$store.dispatch("saveEntity",{type:"taxes",id:this.editingId,payload:this.taxForm,successMessage:this.labels.savedSuccess})&&(this.modalType=null)},async submitZone(){await this.$store.dispatch("saveEntity",{type:"zones",id:this.editingId,payload:{code:this.zoneForm.code,name:this.zoneForm.name,description:this.zoneForm.description,country_codes:this.zoneForm.country_codes_text,is_active:this.zoneForm.is_active},successMessage:this.labels.savedSuccess})&&(this.modalType=null)},async submitRule(){await this.$store.dispatch("saveEntity",{type:"rules",id:this.editingId,payload:this.ruleForm,successMessage:this.labels.savedSuccess})&&(this.modalType=null)},async onDelete(e,i){window.confirm(this.labels.deleteConfirm||"Confirmer ?")&&await this.$store.dispatch("deleteEntity",{type:e,id:i,successMessage:this.labels.deletedSuccess})},async onSimulate(){this.simForm.tax_id&&await this.$store.dispatch("calculate",{amount:this.simForm.amount,tax_ids:[Number(this.simForm.tax_id)],price_includes_tax:this.simForm.price_includes_tax})},async onSeed(){window.confirm(this.labels.seedConfirm||"Initialiser ?")&&await this.$store.dispatch("seedDefaults",this.labels.seedSuccess)}},mounted(){const e=(window.location.hash||"").replace(/^#\/?/,"").split("?")[0];["taxes","zones","rules","simulator"].includes(e)&&this.$store.commit("SET_TAB",e),this.$store.dispatch("fetchAll")}});l.use(o),l.use(d),l.mount("#melodi-taxation-app")}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",n):n();
 //# sourceMappingURL=app.js.map

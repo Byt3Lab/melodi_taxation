@@ -18,8 +18,17 @@ export const store = new MelodiStore({
     activeTab: 'taxes', // taxes | zones | rules | simulator
     stats: { taxes: 0, active_taxes: 0, zones: 0, rules: 0 },
     taxes: [] as any[],
+    taxesTotal: 0,
+    taxesPage: 1,
+    taxesPerPage: 20,
     zones: [] as any[],
+    zonesTotal: 0,
+    zonesPage: 1,
+    zonesPerPage: 20,
     rules: [] as any[],
+    rulesTotal: 0,
+    rulesPage: 1,
+    rulesPerPage: 20,
     search: '',
     simResult: null as any,
     loading: false,
@@ -43,14 +52,45 @@ export const store = new MelodiStore({
     SET_TAXES(state, items: any[]) {
       state.taxes = Array.isArray(items) ? items : [];
     },
+    SET_TAXES_META(state, total: number) {
+      state.taxesTotal = Math.max(0, Number(total) || 0);
+    },
+    SET_TAXES_PAGE(state, page: number) {
+      state.taxesPage = Math.max(1, Number(page) || 1);
+    },
+    SET_TAXES_PER_PAGE(state, perPage: number) {
+      state.taxesPerPage = Math.max(1, Number(perPage) || 20);
+      state.taxesPage = 1;
+    },
     SET_ZONES(state, items: any[]) {
       state.zones = Array.isArray(items) ? items : [];
+    },
+    SET_ZONES_META(state, total: number) {
+      state.zonesTotal = Math.max(0, Number(total) || 0);
+    },
+    SET_ZONES_PAGE(state, page: number) {
+      state.zonesPage = Math.max(1, Number(page) || 1);
+    },
+    SET_ZONES_PER_PAGE(state, perPage: number) {
+      state.zonesPerPage = Math.max(1, Number(perPage) || 20);
+      state.zonesPage = 1;
     },
     SET_RULES(state, items: any[]) {
       state.rules = Array.isArray(items) ? items : [];
     },
+    SET_RULES_META(state, total: number) {
+      state.rulesTotal = Math.max(0, Number(total) || 0);
+    },
+    SET_RULES_PAGE(state, page: number) {
+      state.rulesPage = Math.max(1, Number(page) || 1);
+    },
+    SET_RULES_PER_PAGE(state, perPage: number) {
+      state.rulesPerPage = Math.max(1, Number(perPage) || 20);
+      state.rulesPage = 1;
+    },
     SET_SEARCH(state, val: string) {
       state.search = val || '';
+      state.taxesPage = 1;
     },
     SET_SIM_RESULT(state, res: any) {
       state.simResult = res;
@@ -76,18 +116,44 @@ export const store = new MelodiStore({
       commit('SET_LOADING', true);
       commit('SET_ERROR', null);
       try {
-        const params = new URLSearchParams({ limit: '200' });
-        if (state.search.trim()) params.set('search', state.search.trim());
+        const tPerPage = Math.max(1, Number(state.taxesPerPage) || 20);
+        const tPage = Math.max(1, Number(state.taxesPage) || 1);
+        const taxParams = new URLSearchParams({
+          limit: String(tPerPage),
+          offset: String((tPage - 1) * tPerPage),
+        });
+        if (state.search.trim()) taxParams.set('search', state.search.trim());
+
+        const zPerPage = Math.max(1, Number(state.zonesPerPage) || 20);
+        const zPage = Math.max(1, Number(state.zonesPage) || 1);
+        const zoneParams = new URLSearchParams({
+          limit: String(zPerPage),
+          offset: String((zPage - 1) * zPerPage),
+        });
+
+        const rPerPage = Math.max(1, Number(state.rulesPerPage) || 20);
+        const rPage = Math.max(1, Number(state.rulesPage) || 1);
+        const ruleParams = new URLSearchParams({
+          limit: String(rPerPage),
+          offset: String((rPage - 1) * rPerPage),
+        });
+
         const [statsRes, taxesRes, zonesRes, rulesRes] = await Promise.all([
           api.get(`${API_BASE}/stats`, { notifyOnError: false }),
-          api.get(`${API_BASE}/taxes?${params.toString()}`, { notifyOnError: false }),
-          api.get(`${API_BASE}/zones?limit=200`, { notifyOnError: false }),
-          api.get(`${API_BASE}/rules?limit=200`, { notifyOnError: false }),
+          api.get(`${API_BASE}/taxes?${taxParams.toString()}`, { notifyOnError: false }),
+          api.get(`${API_BASE}/zones?${zoneParams.toString()}`, { notifyOnError: false }),
+          api.get(`${API_BASE}/rules?${ruleParams.toString()}`, { notifyOnError: false }),
         ]);
+        const taxes = unwrapData(taxesRes, []);
+        const zones = unwrapData(zonesRes, []);
+        const rules = unwrapData(rulesRes, []);
         commit('SET_STATS', unwrapData(statsRes, {}));
-        commit('SET_TAXES', unwrapData(taxesRes, []));
-        commit('SET_ZONES', unwrapData(zonesRes, []));
-        commit('SET_RULES', unwrapData(rulesRes, []));
+        commit('SET_TAXES', taxes);
+        commit('SET_TAXES_META', taxesRes?.meta?.total ?? (Array.isArray(taxes) ? taxes.length : 0));
+        commit('SET_ZONES', zones);
+        commit('SET_ZONES_META', zonesRes?.meta?.total ?? (Array.isArray(zones) ? zones.length : 0));
+        commit('SET_RULES', rules);
+        commit('SET_RULES_META', rulesRes?.meta?.total ?? (Array.isArray(rules) ? rules.length : 0));
       } catch (err: any) {
         commit('SET_ERROR', extractError(err, 'Erreur lors du chargement de la fiscalité.'));
       } finally {
