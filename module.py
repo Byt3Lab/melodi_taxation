@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from core.module import ApplicationModule, Permission
+from core.module import ApplicationModule, Perm
 from modules.melodi_taxation.config import TaxationTables
 from modules.melodi_taxation.controllers.api import TaxationAPIController
 from modules.melodi_taxation.controllers.web import TaxationWebController
@@ -16,11 +16,10 @@ class TaxationModule(ApplicationModule):
         super().__init__(name="melodi_taxation", router_name="melodi_taxation")
         self.tax_service: TaxationService | None = None
 
-    def _get_permissions(self) -> list[Permission]:
-        return [
-            Permission(self, "taxation:read", description="Consulter les taxes, zones, règles et calculer les taxes"),
-            Permission(self, "taxation:write", description="Créer, modifier et supprimer les taxes, zones et règles"),
-        ]
+    permissions = [
+        Perm("taxation:read", description="Consulter les taxes, zones, règles et calculer les taxes"),
+        Perm("taxation:write", description="Créer, modifier et supprimer les taxes, zones et règles"),
+    ]
 
     async def run_dev_migrations(self) -> None:
         from modules.melodi_taxation.models import TaxModel, TaxRuleModel, TaxZoneModel
@@ -117,7 +116,6 @@ class TaxationModule(ApplicationModule):
         )
 
     async def load(self) -> None:
-        self.permissions = self._get_permissions()
         self.tax_service = TaxationService(self)
 
         if getattr(getattr(self.app, "server", None), "app", None) and self.app.server.app.debug:
